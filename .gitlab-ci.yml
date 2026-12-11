@@ -1,6 +1,7 @@
 
 stages:
   - test
+  - build
 
 test-python:
   stage: test
@@ -9,3 +10,15 @@ test-python:
     - cd webapp
     - pip install -r requirements.txt
     - python -m unittest discover -s . -p "tests.py"
+
+build-docker:
+  stage: build
+  image: docker:27-cli
+  services:
+    - name: docker:27-dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2376
+    DOCKER_TLS_CERTDIR: "/certs"
+  script:
+    - docker build -t alpinehello:latest .
