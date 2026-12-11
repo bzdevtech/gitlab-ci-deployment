@@ -1,0 +1,11 @@
+
+stages:
+  - test
+
+test-python:
+  stage: test
+  image: python:3.13
+  script:
+    - cd webapp
+    - pip install -r requirements.txt
+    - python -m unittest discover -s . -p "tests.py"
