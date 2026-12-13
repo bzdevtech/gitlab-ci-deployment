@@ -34,3 +34,5 @@ test-acceptance:
     - sleep 5
     - docker ps -a
     - docker logs webapp
+    - apk add --no-cache curl
+    - curl -s http://docker:80 | grep "Hello World!"
