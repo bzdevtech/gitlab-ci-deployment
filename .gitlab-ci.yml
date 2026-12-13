@@ -1,4 +1,3 @@
-
 stages:
   - test
   - build
@@ -16,14 +15,13 @@ build-docker:
   stage: build
   image: docker:27-cli
   services:
-    - name: docker:27-dind
-      alias: docker
-  variables:
-    DOCKER_HOST: tcp://docker:2376
-    DOCKER_TLS_CERTDIR: "/certs"
+    - docker:27-dind
   script:
-    - docker build -t alpinehello:latest .
-
+    - docker build -t alpinehelloworld .
+    - docker save alpinehelloworld > alpinehelloworld.tar
+  artifacts:
+    paths:
+      - alpinehelloworld.tar
 
 test-acceptance:
   stage: acceptance
@@ -31,4 +29,8 @@ test-acceptance:
   services:
     - docker:27-dind
   script:
-    - docker run -d -p 80:80 alpinehello:latest
+    - docker load < alpinehelloworld.tar
+    - docker run -d -p 80:80 -e PORT=80 --name webapp alpinehelloworld
+    - sleep 5
+    - apk --no-cache add curl
+    - curl "http://docker:80" | grep "Hello world!"
