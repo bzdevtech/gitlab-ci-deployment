@@ -34,3 +34,4 @@ test-acceptance:
     - sleep 5
     - docker ps -a
     - docker logs webapp
+    - docker exec webapp wget -qO- http://localhost:80
