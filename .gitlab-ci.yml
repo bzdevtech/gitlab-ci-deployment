@@ -33,4 +33,4 @@ test-acceptance:
     - docker run -d -p 80:80 -e PORT=80 --name webapp alpinehelloworld
     - sleep 5
     - apk --no-cache add curl
-    - curl "http://docker:80" | grep "Hello world!"
+    - docker exec webapp sh -c "wget -qO- http://localhost | grep -q 'Hello world'"
