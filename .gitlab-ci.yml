@@ -2,6 +2,7 @@
 stages:
   - test
   - build
+  - acceptance
 
 test-python:
   stage: test
@@ -22,3 +23,12 @@ build-docker:
     DOCKER_TLS_CERTDIR: "/certs"
   script:
     - docker build -t alpinehello:latest .
+
+
+test-acceptance:
+  stage: acceptance
+  image: docker:27-cli
+  services:
+    - docker:27-dind
+  script:
+    - docker run -d -p 80:80 alpinehello:latest
