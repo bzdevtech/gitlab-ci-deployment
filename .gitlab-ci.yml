@@ -39,7 +39,7 @@ test-acceptance:
     - curl --retry 5 --retry-connrefused --retry-delay 2 -fsS http://docker:80 | grep -F "Hello world!"
 
 release image:
-  stage: release image
+  stage: Release image
   script:
     - docker load < alpinehelloworld.tar
     - docker tag alpinehelloworld "${IMAGE_NAME}:${CI_COMMIT_REF_SLUG}"
