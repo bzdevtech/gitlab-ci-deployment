@@ -40,10 +40,13 @@ test-acceptance:
 
 release image:
   stage: Release image
+  image: docker:27-cli
+  services:
+    - docker:27-dind
   script:
     - docker load < alpinehelloworld.tar
     - docker tag alpinehelloworld "${IMAGE_NAME}:${CI_COMMIT_REF_SLUG}"
     - docker tag alpinehelloworld "${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
-    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
     - docker push "${IMAGE_NAME}:${CI_COMMIT_REF_SLUG}"
     - docker push "${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
