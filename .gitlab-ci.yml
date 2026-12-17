@@ -4,7 +4,7 @@ stages:
   - acceptance
   - Release image
   - Deploy staging
-  - Deploy docker
+  - Deploy prod
 
 test-python:
   stage: test
@@ -53,7 +53,7 @@ release image:
     - docker push "${IMAGE_NAME}:${CI_COMMIT_REF_SLUG}"
     - docker push "${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
 
-Deploy staging:
+deploy staging:
   stage: Deploy staging
   environment:
     name: staging
@@ -82,7 +82,7 @@ Deploy staging:
       -o SendEnv=CI_REGISTRY
       -C "$command1 && $command2 && $command3 && $command4"
 
-Deploy prod:
+deploy prod:
   stage: Deploy prod
   environment:
     name: prod
