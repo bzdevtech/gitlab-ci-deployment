@@ -55,6 +55,7 @@ release image:
 
 deploy staging:
   stage: Deploy staging
+  image: alpine:3.22
   environment:
     name: staging
     url: http://${HOSTNAME_DEPLOY_STAGING}
@@ -82,8 +83,10 @@ deploy staging:
       -o SendEnv=CI_REGISTRY
       -C "$command1 && $command2 && $command3 && $command4"
 
+
 deploy prod:
   stage: Deploy prod
+  image: alpine:3.22
   environment:
     name: prod
     url: http://${HOSTNAME_DEPLOY_PROD}
