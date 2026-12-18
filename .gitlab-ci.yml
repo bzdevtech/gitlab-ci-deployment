@@ -55,7 +55,6 @@ release image:
 
 deploy staging:
   stage: Deploy staging
-  image: alpine:3.22
   environment:
     name: staging
     url: http://${HOSTNAME_DEPLOY_STAGING}
