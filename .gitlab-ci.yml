@@ -55,6 +55,7 @@ release image:
 
 deploy staging:
   stage: Deploy staging
+  image: alpine:3.22
   environment:
     name: staging
     url: http://${HOSTNAME_DEPLOY_STAGING}
@@ -64,7 +65,7 @@ deploy staging:
     - apk add openssh-client
     - eval $(ssh-agent -s)
     - mkdir -p ~/.ssh
-    - chmod -R 400 ~/.ssh
+    - chmod 700 ~/.ssh
     - touch ~/.ssh/known_hosts
     - cd ~/.ssh
     - echo "${SSH_KEY}" > id_rsa
@@ -95,18 +96,18 @@ deploy prod:
     - apk add openssh-client
     - eval $(ssh-agent -s)
     - mkdir -p ~/.ssh
-    - chmod -R 400 ~/.ssh
+    - chmod 700 ~/.ssh
     - touch ~/.ssh/known_hosts
     - cd ~/.ssh
     - echo "${SSH_KEY}" > id_rsa
     - chmod 0400 id_rsa
     - ssh-keyscan -t rsa ${HOSTNAME_DEPLOY_PROD} >> ~/.ssh/known_hosts
     - command1="docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
-    - command2="docker pull $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME"
+    - command2="docker pull $IMAGE_NAME:$CI_COMMIT_REF_NAME"
     - command3="docker rm -f webapp"
-    - command4="docker run -d -p 80:5000 -e PORT=5000 --name webapp $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME"
+    - command4="docker run -d -p 80:5000 -e PORT=5000 --name webapp $IMAGE_NAME:$CI_COMMIT_REF_NAME"
     - ssh -t ${SSH_USER}@${HOSTNAME_DEPLOY_PROD}
-      -o SendEnv=CI_REGISTRY_IMAGE
+      -o SendEnv=IMAGE_NAME
       -o SendEnv=CI_COMMIT_REF_NAME
       -o SendEnv=CI_REGISTRY_USER
       -o SendEnv=CI_REGISTRY_PASSWORD
